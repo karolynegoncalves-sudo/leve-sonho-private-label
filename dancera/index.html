@@ -209,23 +209,27 @@ table.tb-ficha tfoot td{background:#ececf2;font-weight:bold}
 
 <div class="wbar">
   <span class="lb">Largura do tecido:</span>
-  <button class="wbtn on" id="w094" onclick="setW('0.94',this)">0,94 m — tecido em uso</button>
-  <button class="wbtn" id="w090" onclick="setW('0.90',this)">0,90 m — lote preto atual (pilotos)</button>
-  <button class="wbtn" id="w094b" onclick="setW('0.94b',this)">0,94 m — BORDÔ (medido 19/11)</button>
-  <button class="wbtn" id="w122" onclick="setW('1.22',this)">1,22 m — amostra DanCERA</button>
+  <button class="wbtn on" id="w094b" onclick="setW('0.94b',this)">0,94 m — bordô (medido 19/11)</button>
+  <button class="wbtn" id="w094" onclick="setW('0.94',this)">0,94 m — PV preta (ago/26)</button>
   <button class="wbtn on" id="alt-btn" onclick="toggleAlternado()">Encaixe alternado: LIGADO</button>
-  <span class="hint">Trocar a largura recalcula encaixe, consumo e lista de compras.</span>
+  <span class="hint">A largura padrão é <b>0,94 m</b>. Trocar o tecido recalcula encaixe, consumo e lista de compras — cada um tem a sua própria gramatura.</span>
 </div>
 
 <div class="banner">
-  <b>Como usar:</b> a ficha da DanCERA recebida em 14/08/2026 já vem lançada na aba <b>Pedido</b> — o encaixe, o consumo e a lista de compras saem dela. Se o pedido mudar, é só editar as quantidades ali que tudo recalcula; <b>Restaurar a ficha</b> traz os números originais de volta. Quantidades e marcações de corte ficam salvas neste navegador — use o backup JSON para levar para outro computador.
+  <b>Como usar:</b> a aba <b>Pedido</b> vem com a entrega do <b>PL-DAN-0006, malha bordô — 59 peças</b>, cortado em 19/11. O encaixe, o consumo e a lista de compras saem dele. Se o pedido mudar, é só editar as quantidades ali que tudo recalcula; <b>Restaurar a ficha</b> traz os números do pedido de volta. Quantidades e marcações de corte ficam salvas neste navegador — use o backup JSON para levar para outro computador.
 </div>
 <div class="banner warn2">
-  <b>O número apresentado é o custo com desperdício.</b> Os dois tecidos são <b>tubulares</b> — a largura é medida com o tubo achatado e o corte pega duas camadas, então cada contorno sai como duas peças. No tecido de 0,94 m cada folha rende <b>1 peça inteira + 1 frente que sobra</b>. Essa frente está paga dentro do preço — é assim que a peça avulsa custa de verdade. Para aproveitar a sobra é preciso alinhar as quantidades e encaixar em par, como já é feito no moletom (1,82 m rendendo 2 unidades). A coluna <b>frentes sobrando</b> mostra quanto tecido está indo embora hoje.
+  <b>A malha é tubular:</b> a largura é medida com o tubo achatado e o corte pega duas camadas, então cada contorno sai como duas peças.<br><br>
+  <b>A tabela de agosto embute desperdício; a do bordô não.</b> Em agosto cada folha rendia <b>1 peça inteira + 1 frente que sobrava</b>, e essa frente estava paga dentro do preço — é a coluna <b>frentes sobrando</b>. No corte do bordô, em 19/11, as quantidades foram alinhadas e o risco montado em par: <b>todo encaixe saiu com 2 peças inteiras</b> e o consumo por peça caiu de <b>18% a 38%</b>. É esse o jeito certo de cortar, e os números estão na aba Consumo por Tamanho.
 </div>
 <div class="banner warn2">
-  <b>Estoque parcialmente confirmado.</b> O lote <b>Preto 2 (5 kg) não foi usado</b> no pedido anterior e está inteiro. Sobrou também branco e preto do lote 1, mas <b>ainda sem pesagem</b> — esses entram como zero, então o plano abaixo é conservador e pede mais compra do que o necessário. Assim que pesarem, é só lançar.<br>
-  <b>Moletom:</b> 2,5 kg de cada cor em casa, e cada quilo rende 2 moletons gola careca — dá exatamente as 5 peças de cada cor do pedido.
+  <b>Fecho do PL-DAN-0006 — 59 peças.</b> Do rolo de 10,960 kg saíram <b>39,25 m</b> e <b>63 peças</b>, mais que as 60 do pedido. Dessas 63, <b>4 corpos foram desmontados para cortar manga</b>: 2 camisetas M — uma delas com a <b>costas furada por defeito do tecido</b> — e as 2 baby look GG que o encaixe produziu a mais, porque <b>o plano corta em par</b> e a ficha pedia 1.<br><br>
+  <b>Contra a ficha de 60 peças:</b> faltam <b>1 camiseta M</b> e <b>1 camiseta GG</b>, e vão <b>2 baby look G a mais</b> no lugar. O <b>M</b> foi equilibrado em <b>10 e 10</b> — a ficha trazia 11 baby look e 9 camiseta, que não fecha par. A <b>camiseta GG</b> fechou em 4 porque <b>o rolo acabou</b>: a peça pede 0,79 m e não havia mais malha. Vieram ainda <b>30 cm de defeito</b> no rolo, pagos e sem rendimento — isso é reclamação com o fornecedor do tecido.
+</div>
+<div class="banner warn2">
+  <b>Bordô: o rolo acabou.</b> 10,960 kg renderam <b>39,25 m</b> e não sobrou nada — 38,95 m foram para as peças e para os 2 m de viés da gola, mais 0,30 m que vieram com defeito no rolo. Cor nova sempre custa <b>~2 m de viés</b>, porque o rolo de tira pronto é preto e branco.<br>
+  <b>Malha PV em casa:</b> o lote <b>Preto 2 (5 kg)</b> está inteiro; sobrou também branco e preto do lote 1, mas <b>ainda sem pesagem</b> — esses entram como zero, então o plano é conservador e pede mais compra do que o necessário.<br>
+  <b>Moletom:</b> 2,5 kg de cada cor em casa, e cada quilo rende 2 moletons gola careca.
 </div>
 <div class="banner warn2">
   <b>Tecidos:</b> camiseta, baby look e regata são <b>malha PV</b>. O <b>moletom é PA 2 cabos</b>, outro tecido — fica fora da conta de malha PV e será alimentado depois.<br>
@@ -236,7 +240,7 @@ table.tb-ficha tfoot td{background:#ececf2;font-weight:bold}
   <button class="tab active" onclick="showTab('pedido',this)">📋 Pedido</button>
   <button class="tab" onclick="showTab('enc',this)">✂️ Encaixe de Corte</button>
   <button class="tab" onclick="showTab('consumo',this)">📏 Consumo por Tamanho</button>
-  <button class="tab" onclick="showTab('rend',this)">🧵 Rendimento &amp; Comparativo</button>
+  <button class="tab" onclick="showTab('rend',this)">🧵 Rendimento</button>
   <button class="tab" onclick="showTab('lotes',this)">🧩 Corte por Lote</button>
   <button class="tab" onclick="showTab('compras',this)">🛒 Lista de Compras</button>
   <button class="tab" onclick="showTab('ficha',this)">🖨️ Ficha de Impressão</button>
@@ -250,19 +254,19 @@ table.tb-ficha tfoot td{background:#ececf2;font-weight:bold}
       <thead>
         <tr>
           <th rowspan="2">Peça</th><th rowspan="2">Tam.</th>
-          <th colspan="2" class="grp">QUANTIDADE PEDIDA</th>
+          <th colspan="2" class="grp" id="ped-grp">QUANTIDADE PEDIDA</th>
           <th rowspan="2" class="r">Total</th>
           <th rowspan="2" class="r">m/peça</th>
           <th rowspan="2" class="r">Metros</th>
         </tr>
-        <tr><th class="c">⚫ Preto</th><th class="c">⚪ Branco</th></tr>
+        <tr id="ped-cores"></tr>
       </thead>
       <tbody id="ped-body"></tbody>
       <tfoot id="ped-foot"></tfoot>
     </table>
   </div>
-  <p class="note"><b>Tira de gola:</b> <b>camiseta e baby look</b> levam uma tira de 70 × 3,5 cm cada, cortada em pé, no sentido do fio — por isso ela consome 0,70 m de comprimento de tecido e entra somada ao total, e não dentro do encaixe da peça. Como a tira tem só 3,5 cm de largura, várias saem lado a lado na mesma faixa: descontando 2 cm de ourela de cada lado e 1 cm entre elas, cabem 20 tiras por faixa no tecido de 0,94 m e 26 no de 1,22 m. O moletom não leva tira; a regata ainda precisa ser conferida.</p>
-  <p class="note">A coluna <b>Metros</b> conta folha cheia, não peça a peça — é o mesmo número do encaixe e da lista de compras. No tecido de 0,94 m dá no mesmo, porque cada folha rende 1 peça; no de 1,22 m, onde a folha rende 2, uma quantidade ímpar gasta a folha inteira e sobra meia folha.</p>
+  <p class="note"><b>Tira de gola:</b> <b>camiseta e baby look</b> levam uma tira de 70 × 3,5 cm cada, cortada em pé, no sentido do fio — por isso ela consome 0,70 m de comprimento de tecido e entra somada ao total, e não dentro do encaixe da peça. Como a tira tem só 3,5 cm de largura, várias saem lado a lado na mesma faixa: descontando 2 cm de ourela de cada lado e 1 cm entre elas, cabem <b>20 tiras por faixa</b> no tecido de 0,94 m. O moletom não leva tira; a regata ainda precisa ser conferida.</p>
+  <p class="note">A coluna <b>Metros</b> conta folha cheia, não peça a peça — é o mesmo número do encaixe e da lista de compras. Quando o encaixe rende 2 peças, <b>uma quantidade ímpar gasta a folha inteira</b> e sobra meia folha — foi o que aconteceu com a baby look GG da bordô: pediram 1, saíram 2.</p>
   <p class="note">Peças e tamanhos listados são os que têm encaixe medido. Se a ficha trouxer um tamanho sem medição (por exemplo camiseta PP ou moletom M), me avise que eu acrescento assim que vocês medirem na mesa.</p>
 </div>
 
@@ -298,48 +302,7 @@ table.tb-ficha tfoot td{background:#ececf2;font-weight:bold}
       <tbody id="r094"></tbody>
     </table>
   </div>
-  <h3>Tecido 1,22 m — amostra trazida pela DanCERA</h3>
-  <div class="tbl-wrap">
-    <table>
-      <thead><tr><th>Peça</th><th>Tam.</th><th class="r">Comprimento do encaixe</th><th class="r">Peças/folha</th><th class="r">m por peça</th><th class="r">m² por peça</th><th>Observação</th></tr></thead>
-      <tbody id="r122"></tbody>
-    </table>
-  </div>
-  <h3>Com a malha que a DanCERA já comprou</h3>
-  <div class="sgrid" id="ganho-cards"></div>
-  <div class="tbl-wrap">
-    <table>
-      <thead><tr><th>Peça</th><th>Tam.</th><th class="r">Rende no 0,94 m</th><th class="r">Rende no 1,22 m</th><th class="r">Peças a mais</th></tr></thead>
-      <tbody id="ganho-body"></tbody>
-    </table>
-  </div>
-  <p class="note">Simulação com os <b>25 kg de malha PV</b> já comprados (descontados os 0,83 m da branca), como se todo o tecido fosse usado numa peça só. Serve para enxergar o tamanho do ganho — o pedido real mistura tamanhos e cores, e está na aba Lista de Compras.</p>
-
-  <h3>Comparativo — 0,94 m × 1,22 m</h3>
-  <div class="tbl-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th rowspan="2">Peça</th><th rowspan="2">Tam.</th>
-          <th colspan="3" class="grp" style="background:#1b5e20">PEÇAS NO MESMO COMPRIMENTO DE TECIDO</th>
-          <th colspan="3" class="grp" style="background:#0d47a1">PEÇAS POR QUILO DE MALHA</th>
-          <th colspan="2" class="grp">METRO LINEAR POR PEÇA</th>
-          <th colspan="2" class="grp" style="background:#4a148c">ÁREA POR PEÇA (m²)</th>
-          <th rowspan="2" class="r">Economia<br>em tecido</th>
-        </tr>
-        <tr>
-          <th class="r">0,94 m</th><th class="r">1,22 m</th><th class="r">Ganho</th>
-          <th class="r">0,94 m</th><th class="r">1,22 m</th><th class="r">A mais</th>
-          <th class="r">0,94 m</th><th class="r">1,22 m</th>
-          <th class="r">0,94 m</th><th class="r">1,22 m</th>
-        </tr>
-      </thead>
-      <tbody id="rcomp"></tbody>
-      <tfoot id="rcomp-foot"></tfoot>
-    </table>
-  </div>
-  <p class="note"><b>Sobre o "1 un + 1 frente" do tecido de 0,94 m:</b> o m por peça da tabela acima é o comprimento inteiro do encaixe, ou seja, o <b>custo de cortar uma camiseta com o desperdício embutido</b> — é esse número que vai para a proposta da DanCERA. A frente que sobra não vira peça sozinha, precisa de costas. Ela só é aproveitada se as quantidades forem alinhadas e o encaixe for montado em par, e nesse caso o consumo cai para perto do que o moletom já mostra (1,82 m rendendo 2 unidades = 0,91 m por peça em vez de 1,20 m avulso).</p>
-  <p class="note">Duas leituras diferentes. <b>Metro linear</b> é o que a nota fiscal cobra: no 1,22 m cada encaixe rende 2 peças no mesmo comprimento em que o 0,94 m rende 1, então o consumo em metros cai perto da metade — mas o metro do tecido mais largo custa mais caro, então esse número sozinho engana. <b>Área</b> é a comparação justa de aproveitamento: ali o ganho real do 1,22 m fica na casa dos 35%. Compare o preço por metro dos dois tecidos usando a coluna de área antes de decidir. As áreas são medidas <b>na mesa</b>, com o tubo achatado — os dois tecidos são tubulares, então a comparação entre eles é direta.</p>
+  <p class="note"><b>Sobre o "1 un + 1 frente" desta tabela:</b> o m por peça acima é o comprimento inteiro do encaixe, ou seja, o <b>custo de cortar uma peça com o desperdício embutido</b>. A frente que sobra não vira peça sozinha, precisa de costas: só é aproveitada se as quantidades forem alinhadas e o encaixe for montado em par. <b>Foi exatamente isso que a bordô confirmou em 19/11</b> — riscando em par, todo encaixe sai com <b>2 peças inteiras</b>, e o consumo por peça cai de 18% a 38%. A tabela do bordô está no botão de largura lá em cima.</p>
 </div>
 
 <div id="lotes" class="section">
@@ -394,8 +357,8 @@ table.tb-ficha tfoot td{background:#ececf2;font-weight:bold}
 
   <div class="folha">
     <div class="folha-topo">
-      <div class="folha-tit">SETEMBRO 2026 — ORDEM DE SERVIÇO</div>
-      <div class="folha-sub">Private Label · DanCERA · PL-DAN-0004 · Leve Sonho</div>
+      <div class="folha-tit">NOVEMBRO 2026 — ORDEM DE SERVIÇO</div>
+      <div class="folha-sub">Private Label · DanCERA · PL-DAN-0006 · malha bordô · Leve Sonho</div>
     </div>
 
     <div class="tbl-wrap">
@@ -450,7 +413,9 @@ table.tb-ficha tfoot td{background:#ececf2;font-weight:bold}
 
 <script>
 var SIZES=['PP','P','M','G','GG'];
-var COLORS=[{k:'preto',n:'Preto',dot:'#222'},{k:'branco',n:'Branco',dot:'#fff'}];
+/* 20/11/2026: bordo entrou com o PL-DAN-0006. Preto e branco ficam porque
+   LOTES e MOLETOM.estoque ainda tem saldo nessas cores. */
+var COLORS=[{k:'bordo',n:'Bordô',dot:'#6d1a2e'},{k:'preto',n:'Preto',dot:'#222'},{k:'branco',n:'Branco',dot:'#fff'}];
 /* pv = peça feita em malha PV. Moletom é PA 2 cabos, outro tecido. */
 var PECAS=[
  {k:'cam',n:'Camiseta',cls:'b-cam',pv:1},
@@ -485,7 +450,11 @@ var LOTES=[
     do que o necessario). Assim que pesar, e so trocar o kg. */
  {id:'Preto 2',  cor:'preto',  kg:5, usado_m:0, nota:'intacto, nao usado no pedido anterior'},
  {id:'Preto 1 (resto)',  cor:'preto',  kg:0, usado_m:0, nota:'sobra do PL-DAN-0003 — A PESAR'},
- {id:'Branco 1 (resto)', cor:'branco', kg:0, usado_m:0, nota:'sobra do PL-DAN-0003 — A PESAR'}
+ {id:'Branco 1 (resto)', cor:'branco', kg:0, usado_m:0, nota:'sobra do PL-DAN-0003 — A PESAR'},
+ /* 19/11/2026: rolo bordo da Milena. Medido na mesa: 39,25 m de 10,960 kg.
+    usado_m = 38,95 do corte + 0,30 de defeito. O saldo sai ~0 de proposito:
+    o rolo ACABOU, nao sobrou nada, e os 2 m de viés sairam dele. */
+ {id:'Bordô (Milena)', cor:'bordo', kg:10.960, usado_m:39.25, nota:'rolo acabou — nada sobrou'}
  /* 22/10/2026: o PL-DAN-0004 AINDA NAO FOI CORTADO. Entao este saldo esta todo
     comprometido com ele — nao e sobra livre para o pedido seguinte. O pedido novo
     (baby look P/M, e o marsala) so pode contar com o que passar daqui.
@@ -524,8 +493,7 @@ function lotesDaCor(ck){
 var AREA_KG_LARG={
   '0.94' :2.35,    /* PV preta, agosto — PRESUMIDO (1 kg = 2,5 m), nunca pesado */
   '0.94b':3.366,   /* BORDO — MEDIDO 19/11/2026: 39,25 m de rolo / 10,960 kg */
-  '0.90' :2.35,    /* lote preto de 05/11 — herda o presumido, A PESAR */
-  '1.22' :2.35     /* amostra da cliente — herda o presumido */
+  '0.90' :2.35     /* lote preto de 05/11 - fora da tela desde 20/11, A PESAR */
 };
 function areaKg(){var v=AREA_KG_LARG[LARG];return v?v:PV_AREA_KG;}
 function metrosLote(l,larg){
@@ -797,19 +765,38 @@ var REND={
  }
 };
 
-/* ficha DanCERA recebida em 14/08/2026 */
+/* ENTREGA DO PL-DAN-0006, malha BORDÔ — 59 peças (ajustado em 24/11/2026).
+   Sairam 63 pecas do rolo. 4 corpos foram desmontados para cortar as mangas:
+   2 camisetas M (uma com a costas com defeito de tecido) e as 2 baby look GG que
+   o encaixe produziu a mais. Dai cam M 8 e bab GG 1.
+   A camiseta GG fechou em 4 porque o rolo acabou - 0,79 m e o que a peca pede, e
+   nao havia. Os 30 cm de defeito do rolo sao meia peca, nao explicam a GG.
+
+   Ficha da Milena, 60 pecas: cam 12/9/6/5 e bab 12/11/4/1.
+   Alteracoes da Karol em 19/11: M equilibrado em 10 e 10 (a ficha trazia 11 e 9,
+   que nao fecha par), e baby look G de 4 para 6.
+
+   FICHA ANTERIOR, PL-DAN-0004 de 14/08/2026, 60 peças em preto e branco —
+   guardada aqui porque sai da tela, nao da historia:
+     cam P branco 3 | cam G branco 6 | bab P branco 3 | bab GG branco 3 | mol PP branco 5
+     cam M preto 6  | cam GG preto 3 | bab P preto 3  | bab G preto 3   | mol PP preto 5 */
 var DEFAULT_QTD={
- 'cam|P|branco':3,'cam|G|branco':6,
- 'bab|P|branco':3,'bab|GG|branco':3,
- 'mol|PP|branco':5,
- 'cam|M|preto':6,'cam|GG|preto':3,
- 'bab|P|preto':3,'bab|G|preto':3,
- 'mol|PP|preto':5
+ 'bab|P|bordo':12,'bab|M|bordo':10,'bab|G|bordo':6,'bab|GG|bordo':1,
+ 'cam|P|bordo':12,'cam|M|bordo':8,'cam|G|bordo':6,'cam|GG|bordo':4
 };
-var OBS_QTD={};
+/* diferenças contra a ficha de 60 peças da Milena */
+var OBS_QTD={
+ 'cam|M|bordo':'a ficha pedia 9 — uma costas veio com defeito de tecido',
+ 'cam|GG|bordo':'a ficha pedia 5 — o rolo acabou',
+ 'bab|M|bordo':'a ficha pedia 11 — M equilibrado em 10 e 10, o plano corta em par',
+ 'bab|G|bordo':'a ficha pedia 4 — 2 a mais, no lugar das que faltaram',
+ 'bab|GG|bordo':'exata'
+};
 function cloneQtd(){var o={};for(var k in DEFAULT_QTD)o[k]=DEFAULT_QTD[k];return o;}
 
-var LARG='0.94';
+/* 20/11/2026: abre no BORDO, tecido do pedido atual e o unico com gramatura
+   medida. A PV preta de agosto fica no segundo botao. */
+var LARG='0.94b';
 var KEY='dancera_pl_corte_v1';
 var st={qtd:cloneQtd(),cortado:{},prod:{}};
 try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p.qtd)st.qtd=p.qtd;st.cortado=p.cortado||{};st.prod=p.prod||{};}}catch(e){}
@@ -1016,6 +1003,16 @@ function onChk(el,key){
 
 /* ---------- PEDIDO ---------- */
 function renderPedido(){
+  /* 20/11/2026: o cabecalho era FIXO em duas cores (Preto, Branco) enquanto as
+     celulas de quantidade sempre sairam de COLORS. Ao entrar o bordo ficaram 3
+     celulas sob 2 titulos e a tabela desalinhou. Agora o titulo vem da mesma
+     lista das celulas, e nao desalinha mais quando entrar outra cor. */
+  var gh=document.getElementById('ped-grp'),ch=document.getElementById('ped-cores');
+  if(gh)gh.setAttribute('colspan',COLORS.length);
+  if(ch){var hc='';
+    for(var h=0;h<COLORS.length;h++)
+      hc+='<th class="c"><span class="dot" style="background:'+COLORS[h].dot+'"></span> '+COLORS[h].n+'</th>';
+    ch.innerHTML=hc;}
   var tb=document.getElementById('ped-body'),html='';
   var L=linhas(),tp=0,tm=0,ta=0,tf=0;
   var lastPk='';
@@ -1301,8 +1298,10 @@ function renderEnc(){
 
 /* ---------- RENDIMENTO ---------- */
 function renderRend(){
-  for(var w=0;w<2;w++){
-    var lg=w?'1.22':'0.94',tb=document.getElementById(w?'r122':'r094'),html='',larg=parseFloat(lg);
+  /* 20/11/2026: era um laco de duas larguras (0,94 e 1,22). O 1,22 saiu da tela
+     a pedido da Karol - o padrao e 0,94. Fica um bloco so, mesma logica. */
+  {
+    var lg='0.94',tb=document.getElementById('r094'),html='',larg=parseFloat(lg);
     for(var i=0;i<PECAS.length;i++){
       /* ||{} : peca pode nao ter medida NESTA largura (ex. camiseta infantil,
          medida so a 0,90). Sem isso, t[SIZES[s]] lanca e a aba toda morre. */
@@ -1316,42 +1315,8 @@ function renderRend(){
         first=0;
       }
     }
-    if(lg==='1.22')html+='<tr><td><span class="badge b-mol">Moletom fem. gola careca</span></td><td colspan="6" style="color:#e65100;white-space:normal">Não medido nesta largura — falta levar o molde do moletom para a mesa no tecido de 1,22 m.</td></tr>';
     tb.innerHTML=html;
   }
-  var cb=document.getElementById('rcomp'),html2='',s94=0,s122=0,a94=0,a122=0,n=0,s2a=0,s2b=0;
-  for(var i2=0;i2<PECAS.length;i2++){
-    var pk=PECAS[i2].k,first2=1;
-    for(var s2=0;s2<SIZES.length;s2++){
-      /* ||{} pelo mesmo motivo: o comparativo so cobre 0,94 x 1,22, e peca
-         medida em outra largura nao tem entrada nestas duas. */
-      var tam=SIZES[s2],ra=(REND['0.94'][pk]||{})[tam],rb=(REND['1.22'][pk]||{})[tam];
-      if(!ra||!rb)continue;
-      var ma=ra.len/ra.un,mb=rb.len/rb.un,aa=ma*0.94,ab=mb*1.22;
-      s94+=ma;s122+=mb;a94+=aa;a122+=ab;n++;
-      /* no mesmo comprimento de tecido: quantas peças saem de cada largura.
-         base = o comprimento que rende 1 peça no tecido de 0,94 m */
-      var pnb=ma/mb;                 /* peças no 1,22 m para cada 1 peça no 0,94 m */
-      /* por quilo de malha PV (o peso define a área) */
-      var kga=PV_AREA_KG/aa, kgb=PV_AREA_KG/ab;
-      s2a+=kga;s2b+=kgb;
-      html2+='<tr class="win"><td>'+(first2?'<span class="badge '+PECAS[i2].cls+'">'+PECAS[i2].n+'</span>':'')+'</td><td><b>'+tam+'</b></td>'
-        +'<td class="r">1 peça</td><td class="r"><b>'+nm1(pnb)+' peças</b></td><td class="r eco">+'+nm1((pnb-1)*100)+'%</td>'
-        +'<td class="r">'+nm1(kga)+'</td><td class="r"><b>'+nm1(kgb)+'</b></td><td class="r eco">+'+nm1(kgb-kga)+' pç/kg</td>'
-        +'<td class="r">'+nm3(ma)+'</td><td class="r">'+nm3(mb)+'</td>'
-        +'<td class="r">'+nm3(aa)+'</td><td class="r">'+nm3(ab)+'</td>'
-        +'<td class="r eco">−'+nm1((1-ab/aa)*100)+'%</td></tr>';
-      first2=0;
-    }
-  }
-  cb.innerHTML=html2;
-  document.getElementById('rcomp-foot').innerHTML='<tr><td colspan="2">MÉDIA ('+n+' tamanhos)</td>'
-    +'<td class="r">1 peça</td><td class="r">'+nm1(s94/s122)+' peças</td><td class="r">+'+nm1((s94/s122-1)*100)+'%</td>'
-    +'<td class="r">'+nm1(s2a/n)+'</td><td class="r">'+nm1(s2b/n)+'</td><td class="r">+'+nm1((s2b-s2a)/n)+' pç/kg</td>'
-    +'<td class="r">'+nm3(s94/n)+'</td><td class="r">'+nm3(s122/n)+'</td>'
-    +'<td class="r">'+nm3(a94/n)+'</td><td class="r">'+nm3(a122/n)+'</td>'
-    +'<td class="r">−'+nm1((1-a122/a94)*100)+'%</td></tr>';
-  renderGanhoEstoque();
 }
 
 /* ---------- RISCO DO ENCAIXE (desenho em escala) ----------
@@ -1645,51 +1610,17 @@ function renderRisco(){
   host.innerHTML=html;
 }
 
-/* ---------- GANHO EM PEÇAS COM O ESTOQUE REAL ---------- */
-function renderGanhoEstoque(){
-  var tb=document.getElementById('ganho-body');
-  if(!tb)return;
-  /* área total de malha PV disponível, somando as cores */
-  var areaTot=0;
-  for(var c=0;c<COLORS.length;c++){
-    var e=estoqueCor(COLORS[c].k,PV_LARG_REF);
-    if(e)areaTot+=e.areaDisp;
-  }
-  var html='',melhorDif=0,melhorNome='';
-  for(var i=0;i<PECAS.length;i++){
-    var pk=PECAS[i].k,first=1;
-    for(var s=0;s<SIZES.length;s++){
-      /* ||{}: o ganho compara 0,94 x 1,22; peca medida so em outra largura
-         (ex. camiseta infantil a 0,90) nao tem entrada nestas duas. */
-      var tam=SIZES[s],ra=(REND['0.94'][pk]||{})[tam],rb=(REND['1.22'][pk]||{})[tam];
-      if(!ra||!rb)continue;
-      var na=Math.floor(areaTot/((ra.len/ra.un)*0.94));
-      var nb=Math.floor(areaTot/((rb.len/rb.un)*1.22));
-      var dif=nb-na;
-      if(dif>melhorDif){melhorDif=dif;melhorNome=PECAS[i].n+' '+tam;}
-      html+='<tr><td>'+(first?'<span class="badge '+PECAS[i].cls+'">'+PECAS[i].n+'</span>':'')+'</td><td><b>'+tam+'</b></td>'
-        +'<td class="r">'+na+' peças</td><td class="r"><b>'+nb+' peças</b></td>'
-        +'<td class="r eco">+'+dif+'</td></tr>';
-      first=0;
-    }
-  }
-  tb.innerHTML=html;
-  document.getElementById('ganho-cards').innerHTML=
-    card(nm2(areaTot)+' m²','malha PV disponível','')
-    +card(nm2(areaTot/areaKg()*1)+' kg','equivalente em quilo','teal')
-    +(melhorNome?card('+'+melhorDif+' peças','ganho máximo — '+melhorNome,'grn'):'');
-}
 
 
 /* ---------- FICHA DE IMPRESSÃO (layout QUADRO CORTE da O.S. Nuvemshop) ---------- */
 var FICHA = {
-  pedido: 'PL-DAN-0004',
+  pedido: 'PL-DAN-0006',
   cliente: 'DanCERA',
   c: 'N',
-  prazo: '06/10/2026',
-  dataCorte: '18/09/2026',
-  envioCostura: '21/09/2026',
-  dataCostura: '06/10/2026'
+  prazo: '23/11/2026',
+  dataCorte: '19/11/2026',
+  envioCostura: '20/11/2026',
+  dataCostura: '23/11/2026'
 };
 var ITEM_NOME = {
   cam: 'Camiseta - Malha PV',
