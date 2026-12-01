@@ -193,6 +193,7 @@ table.tb-ficha tfoot td{background:#ececf2;font-weight:bold}
   <span class="lb">Largura do tecido:</span>
   <button class="wbtn on" id="w094b" onclick="setW('0.94b',this)">0,94 m — bordô (medido 19/11)</button>
   <button class="wbtn" id="w094" onclick="setW('0.94',this)">0,94 m — PV preta (ago/26)</button>
+  <button class="wbtn" id="w093m" onclick="setW('0.93m',this)">0,93 m — moletom marfim (medido 01/12)</button>
   <span class="hint">Trocar o tecido troca a tabela de consumo — cada lote tem a sua própria largura e gramatura.</span>
 </div>
 
@@ -421,7 +422,13 @@ var LOTES=[
 
 /* Moletom gola careca: comprado por quilo, e o rendimento e contado em PECAS por kg,
    nao em metros — modelagem ainda nao medida na mesa. */
-var MOLETOM={pecasPorKg:2, estoque:{branco:2.5, preto:2.5}};
+/* 01/12/2026: PRIMEIRO encaixe medido do moletom PP (PL-DAN-0008): 1,77 m para 2 pecas, medido
+   na mesa pela Karol, tecido de 0,93 m TUBULAR (largura com o tubo achatado, como a PV). Area: 1,77 x 0,93
+   = 1,646 m2 para 2 pecas, 0,823 m2 por peca. Ligado na aba Consumo em REND['0.93m'] (botao moletom marfim),
+   so em METROS. gramRotulo:300 e o do rotulo do rolo, NAO pesado. pecasPorKg:2 abaixo e a conta ANTIGA, ainda
+   lida por moletomPlano(); nao troquei porque ninguem sabe os kg. A Karol vai avisar quanto o 1o rolo marfim rendeu. */
+var MOLETOM={pecasPorKg:2, estoque:{branco:2.5, preto:2.5},
+  encaixe:{PP:{len:1.77, un:2, larg:0.93, tubular:true, m2PorPeca:0.823, data:'01/12/2026', gramRotulo:300, obs:'medido na mesa, PL-DAN-0008 · 0,93 m tubular · 300 g/m2 e o do ROTULO do rolo (Moleton 24/1 50CO 50PES, marfim, 92 cm, lote 79459/334196, 20/07/2026), NAO pesado'}}};
 function moletomPlano(){
   var out=[];
   for(var c=0;c<COLORS.length;c++){
@@ -453,6 +460,9 @@ var AREA_KG_LARG={
   '0.90' :2.35     /* lote preto de 05/11 - fora da tela desde 20/11, A PESAR */
 };
 function areaKg(){var v=AREA_KG_LARG[LARG];return v?v:PV_AREA_KG;}
+/* 01/12/2026: tecido cujo PESO ninguem tem. A tela mostra so metros e m2; kg vira '-'.
+   Usar areaKg() aqui devolveria o 2,35 da PV preta, que e de OUTRO tecido. */
+var SEM_PESO={'0.93m':1};
 function metrosLote(l,larg){
   return (l.kg*areaKg() - l.usado_m*PV_LARG_REF)/larg;
 }
@@ -714,6 +724,15 @@ var REND={
   reg:{P:{len:0.65,un:2,fr:0,obs:'2 un · piloto, modelo em aprovacao'}},
   mol:{}
  },
+ /* ---- MOLETOM MARFIM 0,93 m TUBULAR (Moleton 24/1 50CO 50PES, 92 cm no rotulo) ----
+    MEDIDO NA MESA pela Karol em 01/12/2026, PL-DAN-0008: moletom PP, 1,77 m para 2 pecas.
+    Chave propria de proposito: '0.94' e a PV preta, OUTRO tecido. Trabalhamos em METROS: o peso
+    do rolo ninguem tem (SEM_PESO). O rotulo diz 300 g/m2, mas nao foi pesado e vale so para o marfim.
+    O moletom P (1,82 m para 2 un) esta em '0.94', com largura nunca confirmada: nao copiei para ca. */
+ '0.93m':{
+  cam:{}, bab:{}, cai:{}, reg:{},
+  mol:{PP:{len:1.77,un:2,fr:0,obs:'2 un · medido 01/12 · 0,93 m tubular · peso do rolo não medido'}}
+ },
  '1.22':{
   cam:{P:{len:0.90,un:2,fr:0,obs:'2 un'},M:{len:0.92,un:2,fr:0,obs:'2 un'},G:{len:0.96,un:2,fr:0,obs:'2 un'},GG:{len:0.99,un:2,fr:0,obs:'2 un'}},
   bab:{PP:{len:0.86,un:2,fr:0,obs:'2 un'},P:{len:0.90,un:2,fr:0,obs:'2 un'},M:{len:0.93,un:2,fr:0,obs:'2 un'},G:{len:0.97,un:2,fr:0,obs:'2 un'},GG:{len:1.01,un:2,fr:0,obs:'2 un'}},
@@ -924,7 +943,7 @@ function setW(w,btn){
      05/11) e o w094b NUNCA acendiam — a largura trocava, so o visual ficava errado.
      CUIDADO: nao mexer no alt-btn, que tambem tem classe wbtn mas guarda o proprio
      estado (encaixe alternado ligado/desligado). */
-  var ids=['w094','w094b','w090','w122'];
+  var ids=['w094','w094b','w093m','w090','w122'];
   for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e)e.className='wbtn';}
   if(btn)btn.className='wbtn on';
   render();
@@ -1962,12 +1981,12 @@ function renderCompras(){
    gramatura de cada tecido — nao do 2,35 fixo da PV de agosto. */
 function renderConsumo(){
   var el=document.getElementById('consumo-body'); if(!el)return;
-  var larg=parseFloat(LARG), ak=areaKg(), html='', n=0;
+  var larg=parseFloat(LARG), ak=SEM_PESO[LARG]?0:areaKg(), html='', n=0;
   var topo=document.getElementById('consumo-topo');
   if(topo)topo.innerHTML='<div class="sgrid" style="margin-top:12px">'
     +card(nm2(larg)+' m','largura na mesa','teal')
-    +card(nm3(ak)+' m²/kg','rendimento da malha','grn')
-    +card(nm3(ak/larg)+' m/kg','metro linear por quilo','grn')
+    +(ak?card(nm3(ak)+' m²/kg','rendimento da malha','grn'):card('só metros','peso do rolo não medido','grn'))
+    +(ak?card(nm3(ak/larg)+' m/kg','metro linear por quilo','grn'):'')
     +'</div>';
   html+='<table><thead><tr><th>Peça</th><th>Tam.</th><th class="r">Encaixe</th>'
     +'<th class="r">Peças por encaixe</th><th class="r">m por peça</th>'
@@ -1983,7 +2002,7 @@ function renderConsumo(){
         +'<td class="r">'+r.un+'</td>'
         +'<td class="r"><b>'+nm3(mpp)+' m</b></td>'
         +'<td class="r">'+nm3(app)+'</td>'
-        +'<td class="r">'+nm3(app/ak)+'</td>'
+        +'<td class="r">'+(ak?nm3(app/ak):'—')+'</td>'
         +'<td style="white-space:normal;color:#777">'+(r.obs||'')+'</td></tr>';
       first=0; n++;
     }
