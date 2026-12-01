@@ -1652,13 +1652,14 @@ var FICHAS = {
     prazo: '21/12/2026', dataCorte: '01/12/2026', envioCostura: '', dataCostura: '',
     titulo: 'DEZEMBRO 2026 \u2014 ORDEM DE SERVI\u00c7O',
     sub: 'Private Label \u00b7 DanCERA \u00b7 PL-DAN-0008 \u00b7 moletom \u00b7 Leve Sonho',
-    rodape: '<b>Corte:</b> 01 a 03/12/2026 &nbsp;\u00b7&nbsp; <b>Costura e confer\u00eancia:</b> 04 a 21/12/2026 &nbsp;\u00b7&nbsp; <b>Entrega interna:</b> 21/12/2026',
+    rodape: '<b>Corte:</b> 01 a 03/12/2026 &nbsp;\u00b7&nbsp; <b>Costura e confer\u00eancia:</b> 04 a 21/12/2026 &nbsp;\u00b7&nbsp; <b>Entrega interna:</b> 21/12/2026 &nbsp;·&nbsp; <b>Enfesto PP:</b> 6 folhas de 3 m por cor (8 blusas por folha = 48)',
     semPlano: true,
     /* ficha da Milena veio P 45+45, PP 50+50 e 12 com 15+15; a Karol inverteu P e PP em 01/12 e arredondou
-       os impares para par (PP 45->46, 12 15->16): o corte sai sempre em par. Total 224, a ficha dela tinha 220. */
+       os impares para par (12 15->16) e fechou o PP em 48 por cor = 6 folhas de 3 m x 8 blusas, "nao faz sentido cortar
+       menos" (45->48). Total 228, a ficha dela tinha 220. */
     linhas: [
       {tam:'P',  cor:'Off-white', qtd:50}, {tam:'P',  cor:'Preto', qtd:50},
-      {tam:'PP', cor:'Off-white', qtd:46}, {tam:'PP', cor:'Preto', qtd:46},
+      {tam:'PP', cor:'Off-white', qtd:48}, {tam:'PP', cor:'Preto', qtd:48},
       {tam:'12', cor:'Off-white', qtd:16}, {tam:'12', cor:'Preto', qtd:16}
     ]
   },
