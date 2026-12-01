@@ -308,13 +308,14 @@ table.tb-ficha tfoot td{background:#ececf2;font-weight:bold}
 <div id="ficha" class="section">
   <div class="ficha-acao">
     <button class="bkbtn" onclick="imprimirFicha()">🖨️ Imprimir esta ficha</button>
+    <select id="ficha-sel" onchange="trocarFicha(this.value)" style="padding:6px 8px;border-radius:6px;border:1px solid #bbb;font-size:13px"></select>
     <span class="hint">Sai em A4 deitado. Colunas em branco são para a Nat preencher à mão.</span>
   </div>
 
   <div class="folha">
     <div class="folha-topo">
-      <div class="folha-tit">NOVEMBRO 2026 — ORDEM DE SERVIÇO</div>
-      <div class="folha-sub">Private Label · DanCERA · PL-DAN-0006 · malha bordô · Leve Sonho</div>
+      <div class="folha-tit" id="ficha-tit">NOVEMBRO 2026 — ORDEM DE SERVIÇO</div>
+      <div class="folha-sub" id="ficha-sub">Private Label · DanCERA · PL-DAN-0006 · malha bordô · Leve Sonho</div>
     </div>
 
     <div class="tbl-wrap">
@@ -359,7 +360,7 @@ table.tb-ficha tfoot td{background:#ececf2;font-weight:bold}
     </div>
 
     <div class="folha-rodape">
-      <div><b>Corte:</b> 16 a 18/09 &nbsp;·&nbsp; <b>Costura e conferência:</b> 21/09 a 06/10 &nbsp;·&nbsp; <b>Entrega interna:</b> 06/10/2026</div>
+      <div id="ficha-prazos"><b>Corte:</b> 16 a 18/09 &nbsp;·&nbsp; <b>Costura e conferência:</b> 21/09 a 06/10 &nbsp;·&nbsp; <b>Entrega interna:</b> 06/10/2026</div>
       <div class="assina"><span>Cortado por _______________________</span><span>Data ____ / ____ / ______</span></div>
     </div>
   </div>
@@ -1573,7 +1574,7 @@ function renderRisco(){
 
 
 /* ---------- FICHA DE IMPRESSÃO (layout QUADRO CORTE da O.S. Nuvemshop) ---------- */
-var FICHA = {
+var FICHA_0006 = {
   pedido: 'PL-DAN-0006',
   cliente: 'DanCERA',
   c: 'N',
@@ -1589,7 +1590,53 @@ var ITEM_NOME = {
   mol: 'Moletom Careca - PA 2 cabos'
 };
 
+/* 01/12/2026: a ficha passou a ter mais de um pedido. O seletor no topo da aba troca de
+   ficha; abre no pedido mais recente. PL-DAN-0006 continua saindo das quantidades da
+   tela (getQ). PL-DAN-0008 tem as linhas escritas aqui, porque moletom nao tem medida
+   de encaixe e o tamanho 12 nao existe em SIZES. */
+var FICHAS = {
+  'PL-DAN-0008': {
+    resumo: 'moletom, 220 pe\u00e7as',
+    pedido: 'PL-DAN-0008', cliente: 'DanCERA', c: 'N',
+    prazo: '21/12/2026', dataCorte: '01/12/2026', envioCostura: '', dataCostura: '',
+    titulo: 'DEZEMBRO 2026 \u2014 ORDEM DE SERVI\u00c7O',
+    sub: 'Private Label \u00b7 DanCERA \u00b7 PL-DAN-0008 \u00b7 moletom \u00b7 Leve Sonho',
+    rodape: '<b>Corte:</b> 01 a 03/12/2026 &nbsp;\u00b7&nbsp; <b>Costura e confer\u00eancia:</b> 04 a 21/12/2026 &nbsp;\u00b7&nbsp; <b>Entrega interna:</b> 21/12/2026',
+    semPlano: true,
+    /* ficha da Milena veio P 45+45 e PP 50+50; a Karol inverteu P e PP em 01/12 */
+    linhas: [
+      {tam:'P',  cor:'Off-white', qtd:50}, {tam:'P',  cor:'Preto', qtd:50},
+      {tam:'PP', cor:'Off-white', qtd:45}, {tam:'PP', cor:'Preto', qtd:45},
+      {tam:'12', cor:'Off-white', qtd:15}, {tam:'12', cor:'Preto', qtd:15}
+    ]
+  },
+  'PL-DAN-0006': {
+    resumo: 'malha bord\u00f4, 59 pe\u00e7as',
+    pedido: FICHA_0006.pedido, cliente: FICHA_0006.cliente, c: FICHA_0006.c,
+    prazo: FICHA_0006.prazo, dataCorte: FICHA_0006.dataCorte,
+    envioCostura: FICHA_0006.envioCostura, dataCostura: FICHA_0006.dataCostura,
+    titulo: 'NOVEMBRO 2026 \u2014 ORDEM DE SERVI\u00c7O',
+    sub: 'Private Label \u00b7 DanCERA \u00b7 PL-DAN-0006 \u00b7 malha bord\u00f4 \u00b7 Leve Sonho',
+    rodape: '<b>Corte:</b> 19/11/2026 &nbsp;\u00b7&nbsp; <b>Envio \u00e0 costura:</b> 20/11/2026 &nbsp;\u00b7&nbsp; <b>Costura:</b> 23/11/2026 &nbsp;\u00b7&nbsp; <b>Entrega interna:</b> 23/11/2026',
+    semPlano: false,
+    linhas: null
+  }
+};
+var FICHA_ATIVA = 'PL-DAN-0008';
+var FICHA = FICHAS[FICHA_ATIVA];
+/* celula de data: vazia (para preencher a mao) quando ainda nao ha data */
+function fd(d){ return d ? '<td class="c pre">' + d + '</td>' : '<td class="vazio"></td>'; }
+function trocarFicha(k){ if (FICHAS[k]) { FICHA_ATIVA = k; FICHA = FICHAS[k]; renderFicha(); } }
+
 function fichaLinhas(){
+  if (FICHA.linhas) {
+    var fixas = [];
+    for (var f = 0; f < FICHA.linhas.length; f++) {
+      var x = FICHA.linhas[f];
+      fixas.push({ item: 'Moletom', pk: 'mol', qtd: x.qtd, cor: x.cor, tam: x.tam, tecido: '\u2014', alt: null });
+    }
+    return fixas;
+  }
   var larg = parseFloat(LARG), linhas = [];
   for (var i = 0; i < PECAS.length; i++) {
     var pk = PECAS[i].k;
@@ -1618,6 +1665,25 @@ function fichaLinhas(){
 function renderFicha(){
   var host = document.getElementById('ficha-body');
   if (!host) return;
+  var sel = document.getElementById('ficha-sel');
+  if (sel && !sel.options.length) {
+    for (var fk in FICHAS) {
+      var op = document.createElement('option');
+      op.value = fk; op.textContent = fk + ' \u2014 ' + FICHAS[fk].resumo;
+      sel.appendChild(op);
+    }
+  }
+  if (sel) sel.value = FICHA_ATIVA;
+  var eT = document.getElementById('ficha-tit'); if (eT) eT.textContent = FICHA.titulo;
+  var eS = document.getElementById('ficha-sub'); if (eS) eS.textContent = FICHA.sub;
+  var eP = document.getElementById('ficha-prazos'); if (eP) eP.innerHTML = FICHA.rodape;
+  var ids = ['ficha-corte', 'ficha-tiras'];
+  for (var q = 0; q < ids.length; q++) {
+    var bd = document.getElementById(ids[q]); if (!bd) continue;
+    var wr = bd.closest('.tbl-wrap'), ti = wr && wr.previousElementSibling;
+    if (wr) wr.style.display = FICHA.semPlano ? 'none' : '';
+    if (ti && ti.classList.contains('folha-sec')) ti.style.display = FICHA.semPlano ? 'none' : '';
+  }
   var L = fichaLinhas();
   if (!L.length) { host.innerHTML = '<div class="empty">Sem quantidades lançadas.</div>'; return; }
 
@@ -1645,9 +1711,9 @@ function renderFicha(){
       + '<td class="c"><b>' + l.tam + '</b></td>'
       + '<td class="vazio"></td>'
       + '<td class="vazio"></td>'
-      + '<td class="c pre">' + FICHA.dataCorte + '</td>'
-      + '<td class="c pre">' + FICHA.envioCostura + '</td>'
-      + '<td class="c pre">' + FICHA.dataCostura + '</td>'
+      + fd(FICHA.dataCorte)
+      + fd(FICHA.envioCostura)
+      + fd(FICHA.dataCostura)
       + '</tr>';
   }
   host.innerHTML = linhas;
