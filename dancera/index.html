@@ -422,13 +422,13 @@ var LOTES=[
 
 /* Moletom gola careca: comprado por quilo, e o rendimento e contado em PECAS por kg,
    nao em metros — modelagem ainda nao medida na mesa. */
-/* 01/12/2026: PRIMEIRO encaixe medido do moletom PP (PL-DAN-0008): 1,77 m para 2 pecas, medido
-   na mesa pela Karol, tecido de 0,93 m TUBULAR (largura com o tubo achatado, como a PV). Area: 1,77 x 0,93
-   = 1,646 m2 para 2 pecas, 0,823 m2 por peca. Ligado na aba Consumo em REND['0.93m'] (botao moletom marfim),
+/* 01/12/2026: Encaixe do moletom PP (PL-DAN-0008) REFEITO em 01/12: 3,00 m para 8 pecas (o 1o deu 1,77 m para 2), medido
+   na mesa pela Karol, tecido de 0,93 m TUBULAR (largura com o tubo achatado, como a PV). Area do 1o encaixe: 1,77 x 0,93
+   = 1,646 m2 para 2 pecas, 0,823 por peca; o refeito, 3,00 x 0,93 = 2,79 m2 para 8, 0,349 por peca. Ligado na aba Consumo em REND['0.93m'] (botao moletom marfim),
    so em METROS. gramRotulo:300 e o do rotulo do rolo, NAO pesado. pecasPorKg:2 abaixo e a conta ANTIGA, ainda
    lida por moletomPlano(); nao troquei porque ninguem sabe os kg. A Karol vai avisar quanto o 1o rolo marfim rendeu. */
 var MOLETOM={pecasPorKg:2, estoque:{branco:2.5, preto:2.5},
-  encaixe:{PP:{len:1.77, un:2, larg:0.93, tubular:true, m2PorPeca:0.823, data:'01/12/2026', gramRotulo:300, obs:'medido na mesa, PL-DAN-0008 · 0,93 m tubular · 300 g/m2 e o do ROTULO do rolo (Moleton 24/1 50CO 50PES, marfim, 92 cm, lote 79459/334196, 20/07/2026), NAO pesado'}}};
+  encaixe:{PP:{len:3.00, un:8, anterior:'1,77 m para 2 un', larg:0.93, tubular:true, m2PorPeca:0.349, data:'01/12/2026', gramRotulo:300, obs:'medido na mesa, PL-DAN-0008 · 0,93 m tubular · 300 g/m2 e o do ROTULO do rolo (Moleton 24/1 50CO 50PES, marfim, 92 cm, lote 79459/334196, 20/07/2026), NAO pesado'}}};
 function moletomPlano(){
   var out=[];
   for(var c=0;c<COLORS.length;c++){
@@ -725,13 +725,13 @@ var REND={
   mol:{}
  },
  /* ---- MOLETOM MARFIM 0,93 m TUBULAR (Moleton 24/1 50CO 50PES, 92 cm no rotulo) ----
-    MEDIDO NA MESA pela Karol em 01/12/2026, PL-DAN-0008: moletom PP, 1,77 m para 2 pecas.
+    MEDIDO NA MESA pela Karol em 01/12/2026, PL-DAN-0008: moletom PP, 3,00 m para 8 pecas (encaixe REFEITO; o 1o deu 1,77 m para 2).
     Chave propria de proposito: '0.94' e a PV preta, OUTRO tecido. Trabalhamos em METROS: o peso
     do rolo ninguem tem (SEM_PESO). O rotulo diz 300 g/m2, mas nao foi pesado e vale so para o marfim.
     O moletom P (1,82 m para 2 un) esta em '0.94', com largura nunca confirmada: nao copiei para ca. */
  '0.93m':{
   cam:{}, bab:{}, cai:{}, reg:{},
-  mol:{PP:{len:1.77,un:2,fr:0,obs:'2 un · medido 01/12 · 0,93 m tubular · peso do rolo não medido'}}
+  mol:{PP:{len:3.00,un:8,fr:0,obs:'8 un · encaixe refeito 01/12 (o 1º deu 1,77 m para 2 un) · 0,93 m tubular · peso do rolo não medido'}}
  },
  '1.22':{
   cam:{P:{len:0.90,un:2,fr:0,obs:'2 un'},M:{len:0.92,un:2,fr:0,obs:'2 un'},G:{len:0.96,un:2,fr:0,obs:'2 un'},GG:{len:0.99,un:2,fr:0,obs:'2 un'}},
@@ -1622,11 +1622,12 @@ var FICHAS = {
     sub: 'Private Label \u00b7 DanCERA \u00b7 PL-DAN-0008 \u00b7 moletom \u00b7 Leve Sonho',
     rodape: '<b>Corte:</b> 01 a 03/12/2026 &nbsp;\u00b7&nbsp; <b>Costura e confer\u00eancia:</b> 04 a 21/12/2026 &nbsp;\u00b7&nbsp; <b>Entrega interna:</b> 21/12/2026',
     semPlano: true,
-    /* ficha da Milena veio P 45+45 e PP 50+50; a Karol inverteu P e PP em 01/12 */
+    /* ficha da Milena veio P 45+45, PP 50+50 e 12 com 15+15; a Karol inverteu P e PP em 01/12 e arredondou
+       os impares para par (PP 45->46, 12 15->16): o corte sai sempre em par. Total 224, a ficha dela tinha 220. */
     linhas: [
       {tam:'P',  cor:'Off-white', qtd:50}, {tam:'P',  cor:'Preto', qtd:50},
-      {tam:'PP', cor:'Off-white', qtd:45}, {tam:'PP', cor:'Preto', qtd:45},
-      {tam:'12', cor:'Off-white', qtd:15}, {tam:'12', cor:'Preto', qtd:15}
+      {tam:'PP', cor:'Off-white', qtd:46}, {tam:'PP', cor:'Preto', qtd:46},
+      {tam:'12', cor:'Off-white', qtd:16}, {tam:'12', cor:'Preto', qtd:16}
     ]
   },
   'PL-DAN-0009': {
