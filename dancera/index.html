@@ -1596,18 +1596,39 @@ var ITEM_NOME = {
    de encaixe e o tamanho 12 nao existe em SIZES. */
 var FICHAS = {
   'PL-DAN-0008': {
-    resumo: 'moletom, 220 pe\u00e7as',
+    resumo: 'moletom e camisetas, 370 pe\u00e7as',
     pedido: 'PL-DAN-0008', cliente: 'DanCERA', c: 'N',
     prazo: '21/12/2026', dataCorte: '01/12/2026', envioCostura: '', dataCostura: '',
     titulo: 'DEZEMBRO 2026 \u2014 ORDEM DE SERVI\u00c7O',
-    sub: 'Private Label \u00b7 DanCERA \u00b7 PL-DAN-0008 \u00b7 moletom \u00b7 Leve Sonho',
+    sub: 'Private Label \u00b7 DanCERA \u00b7 PL-DAN-0008 \u00b7 moletom e camisetas \u00b7 Leve Sonho',
     rodape: '<b>Corte:</b> 01 a 03/12/2026 &nbsp;\u00b7&nbsp; <b>Costura e confer\u00eancia:</b> 04 a 21/12/2026 &nbsp;\u00b7&nbsp; <b>Entrega interna:</b> 21/12/2026',
     semPlano: true,
     /* ficha da Milena veio P 45+45 e PP 50+50; a Karol inverteu P e PP em 01/12 */
     linhas: [
       {tam:'P',  cor:'Off-white', qtd:50}, {tam:'P',  cor:'Preto', qtd:50},
       {tam:'PP', cor:'Off-white', qtd:45}, {tam:'PP', cor:'Preto', qtd:45},
-      {tam:'12', cor:'Off-white', qtd:15}, {tam:'12', cor:'Preto', qtd:15}
+      {tam:'12', cor:'Off-white', qtd:15}, {tam:'12', cor:'Preto', qtd:15},
+      /* camisetas do mesmo pedido, lista da Karol em 01/12 */
+      {item:'Baby Look - Malha PV', cor:'Preto', tam:'P', qtd:6},
+      {item:'Baby Look - Malha PV', cor:'Preto', tam:'M', qtd:3},
+      {item:'Baby Look - Malha PV', cor:'Preto', tam:'G', qtd:3},
+      {item:'Baby Look - Malha PV', cor:'Preto', tam:'GG', qtd:3},
+      {item:'Baby Look - Malha PV', cor:'Branco', tam:'P', qtd:6},
+      {item:'Baby Look - Malha PV', cor:'Branco', tam:'M', qtd:6},
+      {item:'Camiseta - Malha PV', cor:'Preto', tam:'P', qtd:15},
+      {item:'Camiseta - Malha PV', cor:'Preto', tam:'M', qtd:9},
+      {item:'Camiseta - Malha PV', cor:'Preto', tam:'G', qtd:9},
+      {item:'Camiseta - Malha PV', cor:'Branco', tam:'P', qtd:6},
+      {item:'Camiseta - Malha PV', cor:'Branco', tam:'G', qtd:6},
+      {item:'Camiseta - Malha PV', cor:'Branco', tam:'GG', qtd:3},
+      {item:'Camiseta Infantil - Malha PV', cor:'Preto', tam:'P', qtd:6},
+      {item:'Camiseta Infantil - Malha PV', cor:'Preto', tam:'M', qtd:15},
+      {item:'Camiseta Infantil - Malha PV', cor:'Preto', tam:'G', qtd:9},
+      {item:'Camiseta Infantil - Malha PV', cor:'Preto', tam:'GG', qtd:6},
+      {item:'Camiseta Infantil - Malha PV', cor:'Branco', tam:'P', qtd:6},
+      {item:'Camiseta Infantil - Malha PV', cor:'Branco', tam:'M', qtd:15},
+      {item:'Camiseta Infantil - Malha PV', cor:'Branco', tam:'G', qtd:9},
+      {item:'Camiseta Infantil - Malha PV', cor:'Branco', tam:'GG', qtd:9}
     ]
   },
   'PL-DAN-0006': {
@@ -1633,7 +1654,7 @@ function fichaLinhas(){
     var fixas = [];
     for (var f = 0; f < FICHA.linhas.length; f++) {
       var x = FICHA.linhas[f];
-      fixas.push({ item: 'Moletom', pk: 'mol', qtd: x.qtd, cor: x.cor, tam: x.tam, tecido: '\u2014', alt: null });
+      fixas.push({ item: x.item || 'Moletom', pk: 'mol', qtd: x.qtd, cor: x.cor, tam: x.tam, tecido: '\u2014', alt: null });
     }
     return fixas;
   }
