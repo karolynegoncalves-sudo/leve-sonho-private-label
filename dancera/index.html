@@ -240,15 +240,15 @@ table.tb-ficha tfoot td{background:#ececf2;font-weight:bold}
           <td><b>58,4 kg</b><br><span style="color:#777">0,93 m tubular</span></td>
           <td><b>PL-DAN-0008</b><br><span style="color:#777">corte iniciado 01/12/2026</span></td>
           <td class="r"><b>PP: 3 m → 8 blusas</b><br><span style="color:#777">0,375 m por peça</span><br><span style="color:#e65100">peso do rolo não medido</span></td>
-          <td>1º rolo em corte</td>
+          <td><b>48 PP cortadas</b><br><span style="color:#777">1º rolo em corte</span></td>
           <td><span style="color:#e65100">a medir no fim do 1º rolo</span></td>
         </tr>
         <tr>
           <td><span class="badge b-mol">Moletom preto</span></td>
           <td><b>59,2 kg</b><br><span style="color:#777">0,93 m tubular</span></td>
-          <td><b>PL-DAN-0008</b><br><span style="color:#777">ainda não cortado</span></td>
+          <td><b>PL-DAN-0008</b><br><span style="color:#777">PP cortado · P e 12 ainda não</span></td>
           <td class="r"><span style="color:#e65100">não medido</span></td>
-          <td>—</td>
+          <td><b>48 PP cortadas</b></td>
           <td>—</td>
         </tr>
         <tr>
@@ -1631,11 +1631,11 @@ var ITEM_NOME = {
    de encaixe e o tamanho 12 nao existe em SIZES. */
 var FICHAS = {
   'PL-DAN-0008': {
-    resumo: 'moletom, 220 pe\u00e7as',
+    resumo: 'moletom gola careca, 228 pe\u00e7as',
     pedido: 'PL-DAN-0008', cliente: 'DanCERA', c: 'N',
     prazo: '21/12/2026', dataCorte: '01/12/2026', envioCostura: '', dataCostura: '',
     titulo: 'DEZEMBRO 2026 \u2014 ORDEM DE SERVI\u00c7O',
-    sub: 'Private Label \u00b7 DanCERA \u00b7 PL-DAN-0008 \u00b7 moletom \u00b7 Leve Sonho',
+    sub: 'Private Label \u00b7 DanCERA \u00b7 PL-DAN-0008 \u00b7 moletom gola careca \u00b7 Leve Sonho',
     rodape: '<b>Corte:</b> 01 a 03/12/2026 &nbsp;\u00b7&nbsp; <b>Costura e confer\u00eancia:</b> 04 a 21/12/2026 &nbsp;\u00b7&nbsp; <b>Entrega interna:</b> 21/12/2026 &nbsp;·&nbsp; <b>Enfesto PP:</b> 6 folhas de 3 m por cor (8 blusas por folha = 48)',
     semPlano: true,
     /* ficha da Milena veio P 45+45, PP 50+50 e 12 com 15+15; a Karol inverteu P e PP em 01/12 e arredondou
@@ -1648,35 +1648,36 @@ var FICHAS = {
     ]
   },
   'PL-DAN-0009': {
-    resumo: 'camisetas, 150 pe\u00e7as',
+    resumo: 'camisetas, 162 pe\u00e7as',
     pedido: 'PL-DAN-0009', cliente: 'DanCERA', c: 'N',
-    prazo: '21/12/2026', dataCorte: '01/12/2026', envioCostura: '', dataCostura: '',
+    prazo: '30/12/2026', dataCorte: '09/12/2026', envioCostura: '', dataCostura: '',
     titulo: 'DEZEMBRO 2026 \u2014 ORDEM DE SERVI\u00c7O',
     sub: 'Private Label \u00b7 DanCERA \u00b7 PL-DAN-0009 \u00b7 camisetas \u00b7 Leve Sonho',
-    rodape: '<b>Corte:</b> 01 a 03/12/2026 &nbsp;·&nbsp; <b>Costura e conferência:</b> 04 a 21/12/2026 &nbsp;·&nbsp; <b>Entrega interna:</b> 21/12/2026',
+    rodape: '<b>Corte:</b> 09 a 11/12/2026 &nbsp;·&nbsp; <b>Costura e conferência:</b> 14 a 30/12/2026 &nbsp;·&nbsp; <b>Entrega interna:</b> 30/12/2026',
     semPlano: true,
-    /* lista das camisetas, mesma conversa do moletom (01/12); pedido separado por decisao da Karol */
+    /* lista das camisetas, mesma conversa do moletom (01/12); pedido separado por decisao da Karol.
+       03/12: impares arredondados para par ("pode", Karol via Claudio): 150 -> 162. */
     linhas: [
       {item:'Baby Look - Malha PV', cor:'Preto', tam:'P', qtd:6},
-      {item:'Baby Look - Malha PV', cor:'Preto', tam:'M', qtd:3},
-      {item:'Baby Look - Malha PV', cor:'Preto', tam:'G', qtd:3},
-      {item:'Baby Look - Malha PV', cor:'Preto', tam:'GG', qtd:3},
+      {item:'Baby Look - Malha PV', cor:'Preto', tam:'M', qtd:4},
+      {item:'Baby Look - Malha PV', cor:'Preto', tam:'G', qtd:4},
+      {item:'Baby Look - Malha PV', cor:'Preto', tam:'GG', qtd:4},
       {item:'Baby Look - Malha PV', cor:'Branco', tam:'P', qtd:6},
       {item:'Baby Look - Malha PV', cor:'Branco', tam:'M', qtd:6},
-      {item:'Camiseta - Malha PV', cor:'Preto', tam:'P', qtd:15},
-      {item:'Camiseta - Malha PV', cor:'Preto', tam:'M', qtd:9},
-      {item:'Camiseta - Malha PV', cor:'Preto', tam:'G', qtd:9},
+      {item:'Camiseta - Malha PV', cor:'Preto', tam:'P', qtd:16},
+      {item:'Camiseta - Malha PV', cor:'Preto', tam:'M', qtd:10},
+      {item:'Camiseta - Malha PV', cor:'Preto', tam:'G', qtd:10},
       {item:'Camiseta - Malha PV', cor:'Branco', tam:'P', qtd:6},
       {item:'Camiseta - Malha PV', cor:'Branco', tam:'G', qtd:6},
-      {item:'Camiseta - Malha PV', cor:'Branco', tam:'GG', qtd:3},
+      {item:'Camiseta - Malha PV', cor:'Branco', tam:'GG', qtd:4},
       {item:'Camiseta Infantil - Malha PV', cor:'Preto', tam:'P', qtd:6},
-      {item:'Camiseta Infantil - Malha PV', cor:'Preto', tam:'M', qtd:15},
-      {item:'Camiseta Infantil - Malha PV', cor:'Preto', tam:'G', qtd:9},
+      {item:'Camiseta Infantil - Malha PV', cor:'Preto', tam:'M', qtd:16},
+      {item:'Camiseta Infantil - Malha PV', cor:'Preto', tam:'G', qtd:10},
       {item:'Camiseta Infantil - Malha PV', cor:'Preto', tam:'GG', qtd:6},
       {item:'Camiseta Infantil - Malha PV', cor:'Branco', tam:'P', qtd:6},
-      {item:'Camiseta Infantil - Malha PV', cor:'Branco', tam:'M', qtd:15},
-      {item:'Camiseta Infantil - Malha PV', cor:'Branco', tam:'G', qtd:9},
-      {item:'Camiseta Infantil - Malha PV', cor:'Branco', tam:'GG', qtd:9}
+      {item:'Camiseta Infantil - Malha PV', cor:'Branco', tam:'M', qtd:16},
+      {item:'Camiseta Infantil - Malha PV', cor:'Branco', tam:'G', qtd:10},
+      {item:'Camiseta Infantil - Malha PV', cor:'Branco', tam:'GG', qtd:10}
     ]
   },
   'PL-DAN-0006': {
@@ -1702,7 +1703,7 @@ function fichaLinhas(){
     var fixas = [];
     for (var f = 0; f < FICHA.linhas.length; f++) {
       var x = FICHA.linhas[f];
-      fixas.push({ item: x.item || 'Moletom', pk: 'mol', qtd: x.qtd, cor: x.cor, tam: x.tam, tecido: '\u2014', alt: null });
+      fixas.push({ item: x.item || 'Moletom Careca', pk: 'mol', qtd: x.qtd, cor: x.cor, tam: x.tam, tecido: '\u2014', alt: null });
     }
     return fixas;
   }
